@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Hapus Berita{% endblock %}
+{% block content %}
+
+<div class="card shadow-sm p-4">
+  <h3 class="fw-bold">Hapus Berita</h3>
+  <p>Yakin ingin menghapus: <b>{{ obj.title }}</b> ?</p>
+
+  <form method="post">
+    {% csrf_token %}
+    <button class="btn btn-danger" type="submit">Ya, Hapus</button>
+    <a class="btn btn-outline-secondary" href="{% url 'news_detail' obj.slug %}">Batal</a>
+  </form>
+</div>
+
+{% endblock %}

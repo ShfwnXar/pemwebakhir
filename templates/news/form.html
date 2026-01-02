@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}{% if mode == 'edit' %}Edit{% else %}Tambah{% endif %} Berita{% endblock %}
+{% block content %}
+
+<h2 class="fw-bold mb-3">{% if mode == 'edit' %}Edit{% else %}Tambah{% endif %} Berita</h2>
+
+<form method="post" enctype="multipart/form-data" class="card shadow-sm p-4">
+  {% csrf_token %}
+  {{ form.media }}  <!-- ✅ ini penting untuk CKEditor -->
+
+  <div class="mb-3">
+    <label class="form-label fw-bold">Judul</label>
+    {{ form.title }}
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label fw-bold">Konten</label>
+    {{ form.content }}
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label fw-bold">Gambar Cover (opsional)</label>
+    {{ form.image }}
+  </div>
+
+  <div class="d-flex gap-2">
+    <button class="btn btn-primary" type="submit">Simpan</button>
+    <a class="btn btn-outline-secondary" href="{% url 'news_list' %}">Batal</a>
+  </div>
+</form>
+
+{% endblock %}

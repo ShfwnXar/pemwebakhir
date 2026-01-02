@@ -1,0 +1,54 @@
+# =========================
+# Python
+# =========================
+*.pyc
+*~
+__pycache__/
+
+# =========================
+# Virtual Environment
+# =========================
+.env
+myvenv/
+myenv/
+venv/
+env/
+ENV/
+.venv/
+
+# =========================
+# Database (SQLite)
+# =========================
+db.sqlite3
+db.sqlite3-journal
+
+# =========================
+# Django
+# =========================
+*.log
+local_settings.py
+/media/
+#/static/   # static hasil collectstatic di root project
+
+# =========================
+# macOS
+# =========================
+._*
+.DS_Store
+.fseventsd
+.Spotlight-V100
+
+# =========================
+# Windows
+# =========================
+Thumbs.db*
+ehthumbs*.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+
+# =========================
+# Visual Studio Code
+# =========================
+.vscode/
+.history/
+*.code-workspace

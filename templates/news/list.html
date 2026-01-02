@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Berita - PTI UMS{% endblock %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="fw-bold mb-0">Berita Prodi</h2>
+
+  {% if user.is_authenticated and perms.news.add_news %}
+    <a class="btn btn-primary" href="{% url 'news_create' %}">+ Tambah Berita</a>
+  {% endif %}
+</div>
+
+{% if items %}
+  <div class="row">
+    {% for n in items %}
+      <div class="col-md-4 mb-3">
+        <div class="card h-100 shadow-sm">
+          {% if n.image %}
+            <img src="{{ n.image.url }}" class="card-img-top" alt="{{ n.title }}">
+          {% endif %}
+          <div class="card-body">
+            <h5 class="card-title">{{ n.title }}</h5>
+            <p class="text-muted mb-2">{{ n.created_at|date:"d M Y" }}</p>
+            <a href="{% url 'news_detail' n.slug %}" class="btn btn-sm btn-outline-primary">Baca</a>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+{% else %}
+  <p>Belum ada berita.</p>
+{% endif %}
+
+{% endblock %}

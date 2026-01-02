@@ -1,0 +1,96 @@
+:root{
+  --pti-blue: #0b5ed7;
+  --pti-blue-dark: #0a4fb6;
+  --pti-yellow: #ffc107;
+  --text: #1f2937;
+}
+
+body{
+  color: var(--text);
+  background: #f6f8fb;
+}
+
+/* Navbar */
+.navbar-pti{
+  background: linear-gradient(180deg, var(--pti-blue-dark), var(--pti-blue));
+  border-bottom: 4px solid var(--pti-yellow);
+}
+
+/* logout button looks like nav-link */
+.logout-link{
+  padding: 0.5rem 0.75rem;
+  color: rgba(255,255,255,.85);
+  text-decoration: none;
+}
+.logout-link:hover{ color:#fff; }
+
+/* Hero */
+.hero-pti{
+  padding: 28px 28px;
+  background: linear-gradient(135deg, rgba(11,94,215,0.10), rgba(255,193,7,0.08));
+  border: 1px solid rgba(0,0,0,0.06);
+}
+
+/* Carousel */
+.carousel-img{
+  height: 420px;
+  object-fit: cover;
+}
+.caption-box{
+  background: rgba(10, 79, 182, 0.55);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+/* Feature cards */
+.feature-card{
+  border: 0;
+  border-radius: 16px;
+  box-shadow: 0 10px 22px rgba(0,0,0,0.06);
+}
+.feature-icon{
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: rgba(11,94,215,0.10);
+  font-size: 22px;
+}
+
+/* Contact */
+.contact-card{
+  width: 100%;
+  padding: 22px 26px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(11,94,215,0.06), rgba(255,193,7,0.10));
+  border-left: 6px solid var(--pti-yellow);
+  box-shadow: 0 10px 22px rgba(0,0,0,0.06);
+}
+.contact-row{
+  display:flex;
+  gap:14px;
+  align-items:flex-start;
+  padding: 14px;
+  border-radius: 14px;
+}
+.contact-row + .contact-row{ margin-top: 10px; }
+.contact-row:hover{ background: rgba(11,94,215,0.06); }
+
+.contact-icon{
+  width: 44px; height: 44px;
+  border-radius: 14px;
+  display:grid; place-items:center;
+  background: rgba(11,94,215,0.10);
+}
+.contact-title{ font-weight: 700; }
+.contact-link{ text-decoration:none; }
+.contact-link:hover{ text-decoration:underline; }
+
+/* Footer */
+.footer-pti{
+  margin-top: 30px;
+  background: linear-gradient(180deg, var(--pti-blue), var(--pti-blue-dark));
+  color: #fff;
+  border-top: 4px solid var(--pti-yellow);
+}
